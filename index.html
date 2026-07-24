@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Life4Cuts Photo Booth</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <h1>📸 Home Made Photo Booth</h1>
+
+        <p>Create Your Memories</p>
+
+    </header>
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+        <!-- LEFT -->
+
+        <section class="left-panel">
+
+            <div class="camera">
+
+    <video id="video" autoplay playsinline></video>
+
+    <img
+        id="frameOverlay"
+        src="assets/frames/red.png"
+        alt="Frame"
+    >
+
+    <div id="countdown"></div>
+
+    <div id="flash"></div>
+
+</div>
+
+            <div class="button-group">
+
+                <button id="startBtn">
+                    📸 Start
+                </button>
+
+                <button id="retakeBtn">
+                    🔄 Retake
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT -->
+
+        <aside class="right-panel">
+
+            <h2>Customize</h2>
+
+            <!-- Filter -->
+
+            <div class="setting">
+
+                <label>Filter</label>
+
+                <select id="filterSelect">
+
+                    <option value="none">
+                        Normal
+                    </option>
+
+                    <option value="bw">
+                        Black & White
+                    </option>
+
+                    <option value="vintage">
+                        Vintage
+                    </option>
+
+                    <option value="warm">
+                        Warm
+                    </option>
+
+                    <option value="cool">
+                        Cool
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Frame -->
+
+            <div class="setting">
+
+                <label>Frame</label>
+
+                <select id="frameSelect">
+
+                    <option value="red">
+                        Red
+                    </option>
+
+                    <option value="black">
+                        Black
+                    </option>
+
+                    <option value="pink">
+                        Pink
+                    </option>
+
+                    <option value="cream">
+                        Cream
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Countdown -->
+
+            <div class="setting">
+
+                <label>Timer</label>
+
+                <select id="timerSelect">
+
+                    <option value="3">
+                        3 Seconds
+                    </option>
+
+                    <option value="5">
+                        5 Seconds
+                    </option>
+
+                    <option value="10">
+                        10 Seconds
+                    </option>
+
+                </select>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- ================= PHOTO STRIP ================= -->
+
+    <section class="strip-section">
+
+        <h2>Your Photo Strip</h2>
+
+        <div id="photoStrip">
+
+            <img id="photo1">
+
+            <img id="photo2">
+
+            <img id="photo3">
+
+            <img id="photo4">
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <button id="downloadBtn">
+            💾 Download
+        </button>
+
+        <button id="newBtn">
+            📷 New Session
+        </button>
+
+    </footer>
+
+</div>
+
+<!-- Hidden Canvas -->
+
+<canvas id="captureCanvas"></canvas>
+
+<canvas id="exportCanvas"></canvas>
+
+<!-- Shutter Sound -->
+
+<audio id="shutterSound" preload="auto">
+
+    <source src="assets/shutter.mp3" type="audio/mpeg">
+
+</audio>
+
+<!-- JavaScript -->
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
